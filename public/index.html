@@ -1,1 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApexBot</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">A</span><span>ApexBot</span></div>
+      <button class="new-chat" id="newChat">＋ New chat</button>
+      <input id="searchChats" class="search" placeholder="Search chats">
+      <div class="side-label">YOUR CHATS</div>
+      <div id="chatList" class="chat-list"></div>
+      <div class="sidebar-bottom">
+        <button id="settingsButton" class="side-button">⚙ Settings</button>
+        <div class="small-note">ApexBot preview</div>
+      </div>
+    </aside>
 
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="top-title">ApexBot <span class="online-dot"></span></div>
+        <select id="mode" class="mode-select" aria-label="Choose mode">
+          <option>Auto</option><option>Fast Answer</option><option>Deep Reasoning</option>
+          <option>Code Builder</option><option>Image Generator</option><option>Flowchart & Diagram</option>
+        </select>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo">A</div>
+          <p class="eyebrow">YOUR AI WORKSPACE</p>
+          <h1>What can I help you with?</h1>
+          <p class="welcome-sub">Ask a question, explore an idea, or build something.</p>
+          <div class="suggestions">
+            <button class="suggestion">Explain a difficult topic simply</button>
+            <button class="suggestion">Help me write a story</button>
+            <button class="suggestion">Build a small website</button>
+            <button class="suggestion">Make a study plan</button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <div id="attachmentList" class="attachment-list"></div>
+        <form id="chatForm" class="composer">
+          <input id="fileInput" type="file" hidden multiple>
+          <button type="button" id="attachButton" class="icon-button" title="Attach files">＋</button>
+          <textarea id="prompt" rows="1" placeholder="Message ApexBot..." aria-label="Message ApexBot"></textarea>
+          <button type="button" id="micButton" class="icon-button" title="Voice typing">🎙</button>
+          <button type="submit" id="sendButton" class="send-button" title="Send message">↑</button>
+        </form>
+        <div class="disclaimer">ApexBot can make mistakes. Check important information.</div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <h2>Settings</h2>
+      <label>Your name <input id="userName" placeholder="What should ApexBot call you?"></label>
+      <label>Response style
+        <select id="responseStyle"><option>Balanced</option><option>Simple</option><option>Detailed</option></select>
+      </label>
+      <button id="saveSettings" class="primary-button" value="save">Save settings</button>
+      <p class="small-note">Settings are saved on this device.</p>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
